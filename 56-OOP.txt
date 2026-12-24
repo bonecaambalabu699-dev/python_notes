@@ -1,0 +1,19 @@
+🔑 Key Concepts of OOP
+
+Class → A blueprint/template to create objects.
+Example: Car is a class.
+
+Object → An instance of a class.
+Example: myCar = Car("Red", "Tesla", 120)
+
+Encapsulation → Bundling data and methods together, hiding implementation details.
+(Like a TV remote: you don’t need to know how it works internally, just how to use it.)
+
+Abstraction → Showing only essential features, hiding unnecessary details.
+(Like driving a car: you use the steering wheel, but don’t deal with engine internals.)
+
+Inheritance → A class can inherit features from another class.
+(Example: SportsCar inherits from Car but adds more speed.)
+
+Polymorphism → The same method can behave differently depending on the object.
+(Example: makeSound() → Dog barks 🐕, Cat meows 🐈.)

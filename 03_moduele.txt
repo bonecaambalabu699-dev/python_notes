@@ -1,0 +1,14 @@
+moduele is generally used to get code made by any other person, and can use in our python program
+
+moduele can be installed by pip
+
+2 TYPES OF MODUELE
+1st builtin moduele
+these are ships along with python programming language, no need to download externally
+
+
+2nd external moduele
+written by peoples so that we can also use them in our python program by installing it externally
+
+
+it is used to import some special kind of function that arent avilable in inbuilt python

@@ -1,0 +1,44 @@
+if u r working on any project with multiple partners
+
+all partners can use different type of python version, different packages and their version, at end which can creat a bug or error
+in your projects 
+
+to prevent this problem we make virtual enviornment folder 
+code :- python -m venv (name of folder according to u) 
+code :- python -m venv project1
+
+we can create tons of venv folder and can activate it using
+code :- ./name of your folder/scripts/activate
+code :- ./project1/scripts/activate
+to deactivate 
+code :- ./project1/scripts/deactivate
+
+
+it have total no relation with your global computer packages or python version 
+
+when venv it is activated no matter in which project u r working with it will always use the python and its packages of your venv folder
+and when deactivated project will use global pc python version and their packages
+
+
+while sharing your project with any server or to any persion, u can share them the list of packages or python u installed in that venviornment
+that used to create the project
+
+u can see which packages and their versions are installed in your venv
+1st active your venv of which u want to know info
+2nd type pip freeze
+
+to make the folder of txt of list
+1st u have to activate your venv folder by using which u made project
+2nd then create a requirement.txt text file
+code:- pip freeze > (name of your text file).txt
+code:- pip freeze > list.txt     ( this will create the list of packages with their version)
+
+
+
+ then tahy can install your packages according to yours to run projects bug or error free 
+
+ they can install all packages at once using command 
+ 1st they should activate their venv file or can make new one to install your given list of packages 
+ code to install all packages :- pip install -r list.txt              (this will install all packages at once give in list)
+ 
+ now they can aslo run your project
