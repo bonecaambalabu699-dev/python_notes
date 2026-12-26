@@ -1,65 +1,40 @@
-class NumberConverter:
-    SYSTEMS = {
-        "binary": 2,
-        "octal": 8,
-        "decimal": 10,
-        "hexadecimal": 16
+import os
+os.system('cls')
+class FileHandler:
+    def __init__(self, mode,file_path,content=None):
+        try:
+            if mode not in ['r', 'w', 'a', 'x', 'r+', 'w+', 'a+','x+']:
+                raise ValueError(f"Invalid mode '{mode}'")
+            elif mode in ['x', 'x+'] and os.path.exists(file_path):
+                raise FileExistsError(f"File '{file_path}' already exists")
+            elif not os.path.exists(file_path):
+                if mode in ['w', 'a', 'x', 'w+', 'a+','x+']:
+                    self.file_path = file_path
+                    self.mode = mode
+                    self.content = content
+                else:
+                    print(f"{self.file_path} DOES NOT EXIST")
+            else:
+                self.file_path = file_path
+                self.mode = mode
+                self.content = content
+        except Exception as e:
+            exit()
+        
+    sets_of_modes = {
+        'r': self.file_path.read(),
+        'w': self.file_path.write(self.content),
+        'a': self.file_path.append(self.content),
+        'x': self.file_path.write(self.content),
+        'r+': self.file_path.read_write(self.content),
+        'w+': self.file_path.write_read(self.content),
+        'a+': self.file_path.append_read(self.content),
+        'x+': self.file_path.write(self.content),
     }
-    DIGITS = "0123456789ABCDEF"
 
-    def __init__(self, number, source, target):
-        self.number = number.strip().upper()
-        self.source = source.lower()
-        self.target = target.lower()
+    def file_opeartion(self):
+        try:   
+            with open(self.file_path, self.mode) as file:
+                if i in self.sets_of_modes:
+                    return self.sets_of_modes[i]
 
-        if self.source not in self.SYSTEMS or self.target not in self.SYSTEMS:
-            raise ValueError("Invalid number system!")
-
-        self.source_base = self.SYSTEMS[self.source]
-        self.target_base = self.SYSTEMS[self.target]
-
-    def to_decimal(self):
-        digits = self.number.lstrip("+-")
-
-        if not digits or any(char not in self.DIGITS[:self.source_base] for char in digits):
-            raise ValueError("Invalid number for the selected source system!")
-
-        return int(self.number, self.source_base)
-
-    def from_decimal(self, value):
-        if value == 0:
-            return "0"
-
-        sign = "-" if value < 0 else ""
-        value = abs(value)
-        result = []
-
-        while value > 0:
-            value, remainder = divmod(value, self.target_base)
-            result.append(self.DIGITS[remainder])
-
-        return sign + "".join(result[::-1])
-
-    def convert(self):
-        decimal_value = self.to_decimal()
-        return self.from_decimal(decimal_value)
-
-
-def main():
-    try:
-        source, target = input(
-            "Enter source and destination systems: "
-        ).lower().split()
-
-        number = input("Enter your number: ")
-
-        converter = NumberConverter(number, source, target)
-
-        print("Result:", converter.convert())
-
-    except ValueError as error:
-        print("ERROR:", error)
-
-
-if __name__ == "__main__":
-    main()
