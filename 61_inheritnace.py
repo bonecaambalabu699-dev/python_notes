@@ -1,15 +1,21 @@
-#used to copy functions of class to another class
-class health():
-    def __init__(self,age,weight,height):
+class person:
+    def __init__(self,name,age,height,weight):
+        self.name = name
         self.age = age
-        self.weight = weight
         self.height = height
-    def fun(self):
-        print(f"the weight is {self.weight} age is {self.age} and height is {self.height} ")
+        self.weight = weight
+    def display_person_info(self):
+        print(f"{self.name}\n{self.age}\n{self.height}\n{self.weight}")
 
-class new_health(health):
-    pass
+class health(person):
+    def __init__(self,name,age,height,weight,apetite,gymination):
+        super().__init__(name,age,height,weight)
+        self.apetite = apetite
+        self.gymination = gymination
 
-obj1 = health(19,47,5.7)
-obj2 = new_health(19,47,5.7)
-obj2.fun()
+    def display_health_info(self):
+        super().display_person_info()
+        print(f"{self.apetite}\n{self.gymination}") 
+
+obj1 = health("anjum",19,"5.7 feet","47kg","omnivore","false")
+obj1.display_health_info()
